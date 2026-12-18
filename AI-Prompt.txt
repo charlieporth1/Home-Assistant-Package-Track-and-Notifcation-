@@ -1,0 +1,26 @@
+Can you make a custom dashboard for home assistant?
+Make it in this dir.
+I also want you to write a README.md and a AI-Changelog.md in this dir
+you should deploy on max-ubuntu-server to test
+Prompt me for max-ubuntu-servers creds if you don't have them
+max-ubuntu-server is accable via tailscale
+shopifys shop app intergation into home assisstant
+plugin to use shopify's shop plugin for package tracking
+plugin to use a users sigin to directly tie to there account
+plugin to have google home exposure that allows for google home devices accounce package dilviery and package name over google home speekers
+package accouncment should also work locally if a user desires
+package accouncment should work simialr to amazon package dilviery with alexa
+plugin should have dashboard
+plugin should have card
+
+# Secondary
+
+fix the tab freezing issue.
+pubish git resullts and comments  
+
+give this plugin an icon  
+
+publish this plugin to hacs or marketplace 
+
+## 
+# agy   --dangerously-skip-permissions
