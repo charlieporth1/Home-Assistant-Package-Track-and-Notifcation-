@@ -1,0 +1,25 @@
+{
+  "domain": "package_tracker",
+  "name": "Package Tracker",
+  "after_dependencies": [
+    "assist_satellite",
+    "cloud",
+    "google_assistant",
+    "media_player",
+    "tts"
+  ],
+  "codeowners": [
+    "@charlieporth1"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "http",
+    "panel_custom"
+  ],
+  "documentation": "https://github.com/charlieporth1/ha-shop-app",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/charlieporth1/ha-shop-app/issues",
+  "requirements": [],
+  "version": "2.0.0"
+}

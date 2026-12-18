@@ -1,0 +1,19 @@
+# Package Tracker: voice and automation helpers. Loaded through `homeassistant: packages:`.
+# Scripts are exposed to Google Assistant as scenes, so you can say
+#   "Hey Google, activate Package update"
+# and the summary is spoken on the speakers chosen in the integration's options.
+
+script:
+  package_update:
+    alias: Package update
+    icon: mdi:package-variant-closed
+    description: Says what is out for delivery, on the way and delivered today.
+    sequence:
+      - action: package_tracker.announce_summary
+
+  package_held_announcements:
+    alias: Package news
+    icon: mdi:bell-ring
+    description: Plays delivery news held back during quiet hours, like asking Alexa for your notifications.
+    sequence:
+      - action: package_tracker.announce_pending

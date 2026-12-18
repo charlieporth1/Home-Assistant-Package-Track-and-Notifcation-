@@ -1,0 +1,74 @@
+refresh:
+  fields:
+    config_entry_id: &entry
+      selector:
+        config_entry:
+          integration: package_tracker
+announce_summary:
+  fields:
+    config_entry_id: *entry
+    media_player:
+      selector:
+        entity:
+          domain: media_player
+          multiple: true
+announce_pending:
+  fields:
+    config_entry_id: *entry
+clear_pending:
+  fields:
+    config_entry_id: *entry
+test_announcement:
+  fields:
+    config_entry_id: *entry
+    message:
+      example: "Your new headphones were delivered."
+      selector:
+        text:
+    media_player:
+      selector:
+        entity:
+          domain: media_player
+          multiple: true
+add_package:
+  fields:
+    config_entry_id: *entry
+    tracking_number:
+      required: true
+      example: "1Z999AA10123456784"
+      selector:
+        text:
+    name:
+      example: "New headphones"
+      selector:
+        text:
+    carrier:
+      selector:
+        number:
+          min: 1
+          max: 999999
+          mode: box
+rename_package:
+  fields:
+    config_entry_id: *entry
+    package:
+      required: true
+      example: "1Z999AA10123456784"
+      selector:
+        text:
+    name:
+      required: true
+      example: "New headphones"
+      selector:
+        text:
+remove_package:
+  fields:
+    config_entry_id: *entry
+    package:
+      example: "1Z999AA10123456784"
+      selector:
+        text:
+    all_delivered:
+      default: false
+      selector:
+        boolean:

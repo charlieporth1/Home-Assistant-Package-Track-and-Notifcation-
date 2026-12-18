@@ -1,0 +1,294 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Package Tracker",
+        "description": "Packages are the tracking numbers in your 17TRACK API account. Get a free key at {url} (Settings > Security > Access Key). Add numbers there, or from the Packages panel in Home Assistant.",
+        "data": {
+          "api_key": "17TRACK API key"
+        }
+      },
+      "announce": {
+        "title": "Announcements and notifications",
+        "description": "Choose where to hear deliveries announced. You can change this later.",
+        "data": {
+          "tts_entity": "Text-to-speech engine",
+          "media_players": "Speakers (Google Home, Nest, Cast and others)",
+          "assist_satellites": "Home Assistant voice devices",
+          "announce_delivered": "Announce deliveries",
+          "announce_out_for_delivery": "Announce when out for delivery",
+          "announce_shipped": "Announce new shipments",
+          "say_item_names": "Say package names",
+          "quiet_hours_start": "Quiet hours start",
+          "quiet_hours_end": "Quiet hours end",
+          "announce_pending_after_quiet_hours": "Announce held news when quiet hours end",
+          "announcement_volume": "Volume (0 leaves it unchanged)",
+          "expose_to_google": "Expose the announce buttons to Google Assistant",
+          "persistent_notification": "Also show a notification in Home Assistant",
+          "notify_services": "Send phone notifications to",
+          "notify_statuses": "Notify when a package is"
+        },
+        "data_description": {
+          "tts_entity": "For local-only speech pick a local engine such as Piper. Google Translate and Home Assistant Cloud speak through the internet.",
+          "media_players": "Google Home and Nest speakers appear through the Google Cast integration.",
+          "say_item_names": "Like Alexa's setting: turn off so gifts are not given away. Then packages are called \"a UPS package\".",
+          "expose_to_google": "Needs Home Assistant Cloud with Google Assistant. Then say: Hey Google, activate Package update.",
+          "quiet_hours_start": "News during quiet hours is held back and the Announcement pending sensor turns on. Set start and end equal to turn quiet hours off.",
+          "notify_services": "Home Assistant notification actions, such as notify.mobile_app_your_phone (Companion app). Tapping the notification opens the package on 17TRACK. Leave empty for no notifications.",
+          "notify_statuses": "Phone notifications are sent at any time; quiet hours only hold back spoken announcements."
+        }
+      }
+    },
+    "error": {
+      "invalid_key": "17TRACK refused this API key.",
+      "cannot_connect": "Cannot reach 17TRACK. Try again."
+    },
+    "abort": {
+      "already_configured": "This 17TRACK key is already set up."
+    },
+    "create_entry": {
+      "default": "Package Tracker is set up. Open Packages in the sidebar to add tracking numbers."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Package Tracker options",
+        "menu_options": {
+          "tracking": "17TRACK and polling",
+          "announce": "Announcements and notifications"
+        }
+      },
+      "tracking": {
+        "title": "17TRACK",
+        "data": {
+          "api_key": "New 17TRACK API key",
+          "scan_interval": "Check every",
+          "keep_delivered_days": "Show delivered packages for"
+        },
+        "data_description": {
+          "api_key": "Leave empty to keep the current key.",
+          "keep_delivered_days": "Delivered packages stay in your 17TRACK account; this only hides them from the list."
+        }
+      },
+      "announce": {
+        "title": "Announcements and notifications",
+        "data": {
+          "tts_entity": "Text-to-speech engine",
+          "media_players": "Speakers (Google Home, Nest, Cast and others)",
+          "assist_satellites": "Home Assistant voice devices",
+          "announce_delivered": "Announce deliveries",
+          "announce_out_for_delivery": "Announce when out for delivery",
+          "announce_shipped": "Announce new shipments",
+          "say_item_names": "Say package names",
+          "quiet_hours_start": "Quiet hours start",
+          "quiet_hours_end": "Quiet hours end",
+          "announce_pending_after_quiet_hours": "Announce held news when quiet hours end",
+          "announcement_volume": "Volume (0 leaves it unchanged)",
+          "expose_to_google": "Expose the announce buttons to Google Assistant",
+          "persistent_notification": "Also show a notification in Home Assistant",
+          "notify_services": "Send phone notifications to",
+          "notify_statuses": "Notify when a package is"
+        },
+        "data_description": {
+          "tts_entity": "For local-only speech pick a local engine such as Piper. Google Translate and Home Assistant Cloud speak through the internet.",
+          "media_players": "Google Home and Nest speakers appear through the Google Cast integration.",
+          "say_item_names": "Like Alexa's setting: turn off so gifts are not given away. Then packages are called \"a UPS package\".",
+          "expose_to_google": "Needs Home Assistant Cloud with Google Assistant. Then say: Hey Google, activate Package update.",
+          "quiet_hours_start": "News during quiet hours is held back and the Announcement pending sensor turns on. Set start and end equal to turn quiet hours off.",
+          "notify_services": "Home Assistant notification actions, such as notify.mobile_app_your_phone (Companion app). Tapping the notification opens the package on 17TRACK. Leave empty for no notifications.",
+          "notify_statuses": "Phone notifications are sent at any time; quiet hours only hold back spoken announcements."
+        }
+      }
+    },
+    "error": {
+      "invalid_key": "17TRACK refused this API key.",
+      "cannot_connect": "Cannot reach 17TRACK. Try again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "packages": {
+        "name": "Packages"
+      },
+      "in_transit": {
+        "name": "On the way"
+      },
+      "out_for_delivery": {
+        "name": "Out for delivery"
+      },
+      "ready_for_pickup": {
+        "name": "Ready for pickup"
+      },
+      "not_found": {
+        "name": "Waiting for carrier"
+      },
+      "problems": {
+        "name": "Delivery problems"
+      },
+      "delivered_today": {
+        "name": "Delivered today"
+      },
+      "last_announcement": {
+        "name": "Last announcement"
+      }
+    },
+    "binary_sensor": {
+      "announcement_pending": {
+        "name": "Announcement pending"
+      }
+    },
+    "button": {
+      "announce_summary": {
+        "name": "Package update"
+      },
+      "announce_pending": {
+        "name": "Play held announcements"
+      },
+      "refresh": {
+        "name": "Check now"
+      }
+    },
+    "switch": {
+      "announcements": {
+        "name": "Package announcements"
+      },
+      "notifications": {
+        "name": "Package notifications"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Check for packages",
+      "description": "Ask 17TRACK for the latest status now.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Package Tracker entry. Defaults to all, or the first."
+        }
+      }
+    },
+    "announce_summary": {
+      "name": "Announce package summary",
+      "description": "Say what is out for delivery, on the way and delivered today.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Package Tracker entry. Defaults to all, or the first."
+        },
+        "media_player": {
+          "name": "Speakers",
+          "description": "Speak only here, such as the Google Home that asked. Defaults to the configured speakers."
+        }
+      }
+    },
+    "announce_pending": {
+      "name": "Play held announcements",
+      "description": "Say the delivery news held back during quiet hours.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Package Tracker entry. Defaults to all, or the first."
+        }
+      }
+    },
+    "clear_pending": {
+      "name": "Clear held announcements",
+      "description": "Forget the held news without saying it.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Package Tracker entry. Defaults to all, or the first."
+        }
+      }
+    },
+    "test_announcement": {
+      "name": "Test announcement",
+      "description": "Say a message on the announcement speakers.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Package Tracker entry. Defaults to all, or the first."
+        },
+        "message": {
+          "name": "Message",
+          "description": "What to say."
+        },
+        "media_player": {
+          "name": "Speakers",
+          "description": "Speak only here."
+        }
+      }
+    },
+    "add_package": {
+      "name": "Add package",
+      "description": "Register a tracking number with 17TRACK and follow it.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Package Tracker entry. Defaults to all, or the first."
+        },
+        "tracking_number": {
+          "name": "Tracking number",
+          "description": "Any carrier's number; 17TRACK detects the carrier."
+        },
+        "name": {
+          "name": "Name",
+          "description": "What it is, such as New headphones. Spoken in announcements and saved as the number's tag in 17TRACK."
+        },
+        "carrier": {
+          "name": "Carrier code",
+          "description": "17TRACK's numeric carrier code, only when it detects the wrong carrier."
+        }
+      }
+    },
+    "rename_package": {
+      "name": "Rename package",
+      "description": "Change the name spoken and shown for a package (its 17TRACK tag).",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Package Tracker entry. Defaults to all, or the first."
+        },
+        "package": {
+          "name": "Package",
+          "description": "The tracking number, or the id from the Packages sensor."
+        },
+        "name": {
+          "name": "Name",
+          "description": ""
+        }
+      }
+    },
+    "remove_package": {
+      "name": "Remove package",
+      "description": "Stop tracking: deletes the number from your 17TRACK account.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "Which Package Tracker entry. Defaults to all, or the first."
+        },
+        "package": {
+          "name": "Package",
+          "description": "The tracking number, or the id from the Packages sensor."
+        },
+        "all_delivered": {
+          "name": "All delivered",
+          "description": "Remove every delivered package."
+        }
+      }
+    }
+  },
+  "selector": {
+    "notify_status": {
+      "options": {
+        "shipped": "Shipped",
+        "out_for_delivery": "Out for delivery",
+        "available_for_pickup": "Ready for pickup",
+        "delivered": "Delivered",
+        "exception": "Having a delivery problem"
+      }
+    }
+  }
+}

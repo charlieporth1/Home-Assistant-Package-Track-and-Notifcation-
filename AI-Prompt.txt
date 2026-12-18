@@ -12,15 +12,28 @@ package accouncment should also work locally if a user desires
 package accouncment should work simialr to amazon package dilviery with alexa
 plugin should have dashboard
 plugin should have card
+make the dashboardd with mobile
 
 # Secondary
 
 fix the tab freezing issue.
+
+make the dashboardd with mobile
+
 pubish git resullts and comments  
+
 
 give this plugin an icon  
 
 publish this plugin to hacs or marketplace 
+
+Make it so the user can enable home assisant package notifications
+
+remove any shopify refernce or code, it should only work with 17track 
+
+Make a file name Setup.md with setup insrctuions
+
+make it so that it also auto scans packages from email forwading
 
 ## 
 # agy   --dangerously-skip-permissions

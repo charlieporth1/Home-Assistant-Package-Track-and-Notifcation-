@@ -1,0 +1,28 @@
+{
+  "services": {
+    "refresh": {
+      "service": "mdi:refresh"
+    },
+    "announce_summary": {
+      "service": "mdi:account-voice"
+    },
+    "announce_pending": {
+      "service": "mdi:bell-ring"
+    },
+    "clear_pending": {
+      "service": "mdi:bell-off"
+    },
+    "test_announcement": {
+      "service": "mdi:bullhorn"
+    },
+    "add_package": {
+      "service": "mdi:package-variant-plus"
+    },
+    "remove_package": {
+      "service": "mdi:package-variant-remove"
+    },
+    "rename_package": {
+      "service": "mdi:rename"
+    }
+  }
+}

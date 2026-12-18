@@ -1,0 +1,83 @@
+# Optional YAML dashboard. The integration also adds a "Packages" panel to the sidebar by itself.
+# Register it under lovelace: dashboards: (see README), or paste the cards into any dashboard.
+title: Packages
+views:
+  - title: Packages
+    path: packages
+    icon: mdi:package-variant-closed
+    max_columns: 3
+    # sections views reflow to one column on phones
+    type: sections
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: custom:package-tracker-card
+            title: Deliveries
+            max_items: 25
+            grid_options: { columns: full }
+      - type: grid
+        cards:
+          - type: heading
+            heading: Today
+          - type: tile
+            entity: sensor.package_tracker_out_for_delivery
+          - type: tile
+            entity: sensor.package_tracker_delivered_today
+          - type: tile
+            entity: sensor.package_tracker_on_the_way
+          - type: tile
+            entity: sensor.package_tracker_delivery_problems
+          - type: heading
+            heading: Announcements
+          - type: tile
+            entity: switch.package_tracker_package_announcements
+          - type: tile
+            entity: switch.package_tracker_package_notifications
+          - type: tile
+            entity: binary_sensor.package_tracker_announcement_pending
+          - type: tile
+            entity: button.package_tracker_package_update
+          - type: tile
+            entity: button.package_tracker_play_held_announcements
+          - type: tile
+            entity: sensor.package_tracker_last_announcement
+
+  # One column, sized for phones and the Companion app. Bookmark /package-tracker-yaml/phone on your phone.
+  - title: Phone
+    path: phone
+    icon: mdi:cellphone
+    type: panel
+    cards:
+      - type: vertical-stack
+        cards:
+          - type: horizontal-stack
+            cards:
+              - type: button
+                name: Out today
+                entity: sensor.package_tracker_out_for_delivery
+                show_state: true
+                icon_height: 32px
+                tap_action: { action: more-info }
+              - type: button
+                name: Delivered
+                entity: sensor.package_tracker_delivered_today
+                show_state: true
+                icon_height: 32px
+                tap_action: { action: more-info }
+              - type: button
+                name: Announce
+                icon: mdi:account-voice
+                icon_height: 32px
+                tap_action:
+                  action: perform-action
+                  perform_action: package_tracker.announce_summary
+          - type: custom:package-tracker-card
+            title: Deliveries
+            max_items: 25
+          - type: tile
+            entity: switch.package_tracker_package_announcements
+            features_position: inline
+          - type: tile
+            entity: switch.package_tracker_package_notifications
+            features_position: inline
